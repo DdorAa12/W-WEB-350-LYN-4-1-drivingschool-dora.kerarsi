@@ -19,5 +19,6 @@ from django.urls import path , include
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-     path("apps/accounts", include("apps.accounts.urls"))
+    path("apps/accounts", include("apps.accounts.urls")),
+    path('accounts/', include('django.contrib.auth.urls')),
 ]
