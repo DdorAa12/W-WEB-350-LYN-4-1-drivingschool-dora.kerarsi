@@ -1,0 +1,49 @@
+<svg viewBox="0 0 460 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="460" height="260" rx="20" fill="#FCF6DF"/>
+  <!-- Clouds -->
+  <ellipse cx="90" cy="60" rx="38" ry="20" fill="#EFE8C6"/>
+  <ellipse cx="136" cy="69" rx="19" ry="10" fill="#EFE8C6"/>
+  <ellipse cx="320" cy="40" rx="30" ry="16" fill="#EFE8C6"/>
+  <!-- L board -->
+  <circle cx="340" cy="110" r="32" fill="#4482C3"/>
+  <rect x="334" y="91" width="7" height="36" rx="2" fill="#fff"/>
+  <rect x="334" y="119" width="18" height="6" rx="2" fill="#fff"/>
+  <!-- Car shadow -->
+  <ellipse cx="143" cy="210" rx="85" ry="12" fill="#E6D9B9"/>
+  <!-- Car body -->
+  <rect x="60" y="113" width="198" height="60" rx="29" fill="#D83C3C"/>
+  <rect x="110" y="84" width="120" height="64" rx="30" fill="#D83C3C"/>
+  <!-- Car window -->
+  <rect x="123" y="94" width="83" height="41" rx="16" fill="#E6E8EB"/>
+  <!-- Woman head -->
+  <ellipse cx="148" cy="126" rx="13" ry="14" fill="#FFD7A3"/>
+  <!-- Hair -->
+  <ellipse cx="148" cy="125" rx="15" ry="14" fill="#171717"/>
+  <ellipse cx="143" cy="135" rx="5" ry="3.5" fill="#171717"/>
+  <!-- Face -->
+  <ellipse cx="149" cy="128" rx="11" ry="11" fill="#FFD7A3"/>
+  <ellipse cx="153" cy="127" rx="1.3" ry="1.7" fill="#171717"/> <!-- Eye -->
+  <ellipse cx="146" cy="127" rx="1.3" ry="1.7" fill="#171717"/>
+  <ellipse cx="151" cy="130" rx="3" ry="1.2" fill="#FBA262" /> <!-- Mouth -->
+  <!-- Body -->
+  <rect x="139" y="135" width="19" height="16" rx="6" fill="#FBC054"/>
+  <rect x="142" y="139" width="26" height="3" rx="1.5" transform="rotate(15 142 139)" fill="#FBC054"/>
+  <!-- Steering wheel -->
+  <ellipse cx="162" cy="148" rx="7" ry="7" fill="#35322E"/>
+  <rect x="155" y="146" width="12" height="2" rx="1" fill="#FFD7A3"/>
+  <rect x="158" y="146" width="7" height="2" rx="1" transform="rotate(23 158 146)" fill="#FFD7A3"/>
+  <!-- Car details: wheels -->
+  <ellipse cx="90" cy="187" rx="19" ry="19" fill="#23272E"/>
+  <ellipse cx="90" cy="187" rx="9" ry="9" fill="#DDE5EB"/>
+  <ellipse cx="220" cy="187" rx="19" ry="19" fill="#23272E"/>
+  <ellipse cx="220" cy="187" rx="9" ry="9" fill="#DDE5EB"/>
+  <!-- Door & Handles -->
+  <rect x="120" y="137" width="8" height="16" rx="3" fill="#23272E"/>
+  <rect x="172" y="141" width="16" height="6" rx="3" fill="#23272E" />
+  <!-- Lights -->
+  <ellipse cx="68" cy="142" rx="15" ry="8" fill="#FDF3C6"/>
+  <ellipse cx="230" cy="148" rx="14" ry="7" fill="#FDF3C6"/>
+  <!-- Grill -->
+  <rect x="110" y="180" width="55" height="10" rx="5" fill="#23272E"/>
+  <rect x="132" y="182" width="9" height="5" rx="2.5" fill="#35322E"/>
+</svg>
