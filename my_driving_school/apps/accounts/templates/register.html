@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <script>
+        function validateForm(event) {
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const password1 = document.getElementById('password1').value;
+            const password2 = document.getElementById('password2').value;
+            const notification = document.getElementById('notification');
+
+            function showNotification(message) {
+                notification.innerHTML = message;
+                notification.style.display = 'block';
+            }
+
+            notification.style.display = 'none';
+            notification.innerHTML = '';
+
+            if (username === '') {
+                showNotification('Username is required.');
+                event.preventDefault();
+                return false;
+            }
+
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                showNotification('Please enter a valid email address.');
+                event.preventDefault();
+                return false;
+            }
+
+            if (password.length < 6) {
+                showNotification('Password must be at least 6 characters long.');
+                event.preventDefault();
+                return false;
+            }
+
+            if (password !== password2) {
+                showNotification('Passwords do not match.');
+                event.preventDefault();
+                return false;
+            }
+
+            return true;
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.querySelector('form');
+            const notificationDiv = document.createElement('div');
+            notificationDiv.id = 'notification';
+            notificationDiv.className = 'text-red-500 text-sm mt-2';
+            notificationDiv.style.display = 'none';
+            form.insertBefore(notificationDiv, form.firstChild);
+
+            form.addEventListener('submit', validateForm);
+        });
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-yellow-50 flex items-center justify-center min-h-screen">
+    <div class="bg-yellow-70 p-8 rounded-lg shadow-md w-full max-w-md">
+        <h2 class="text-2xl font-bold text-center mb-6">Register</h2>
+        <form action="{% url 'accounts:register' %}" method="post" class="space-y-4">
+            {% csrf_token %}
+            <div>
+                <label for="username" class="block text-sm font-medium text-gray-700">Username</label>
+                <input type="text" id="username" name="username" required
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+            <div>
+                <label for="email" class="block text-sm font-medium text-gray-700">Email</label>
+                <input type="email" id="email" name="email" required
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+            <div>
+                <label for="password1" class="block text-sm font-medium text-gray-700">Password</label>
+                <input type="password" id="password1" name="password1" required
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+            <div>
+                <label for="password2" class="block text-sm font-medium text-gray-700">Confirm Password</label>
+                <input type="password" id="password2" name="password2" required
+                    class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+            </div>
+            <button type="submit"
+                class="w-full bg-indigo-600 text-white py-2 px-4 rounded-md hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2">
+                Register
+            </button>
+        </form>
+      
+    </div>
+</body>
+</html></p>

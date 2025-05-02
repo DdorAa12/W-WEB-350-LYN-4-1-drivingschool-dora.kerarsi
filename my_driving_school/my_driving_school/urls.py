@@ -21,7 +21,7 @@ from django.shortcuts import render
 
 urlpatterns = [
     path('admin/', admin.site.urls),
-    path("apps/accounts", include("apps.accounts.urls")),
+    path("apps/accounts/", include("apps.accounts.urls")),
     path('accounts/', include('django.contrib.auth.urls')),
     path('tailwind-demo/', lambda request: render(request, 'base.html')),
 

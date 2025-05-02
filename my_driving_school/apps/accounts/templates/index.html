@@ -7,10 +7,10 @@
     <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
 </head>
 <body class="bg-yellow-50 min-h-screen flex items-center justify-center">
-    <div class="bg-yellow-50 w-full max-w-4xl mx-auto flex flex-col md:flex-row items-center shadow-lg rounded-xl p-8">
+    <div class="bg-yellow-70 w-full max-w-4xl mx-auto flex flex-col md:flex-row items-center shadow-lg rounded-xl p-8">
         <!-- Left: Illustration -->
         <div class="w-full md:w-1/2 flex justify-center mb-8 md:mb-0">
-            <img src="{% static 'home.jpeg' %}" alt="Student driving red car" class="w-72 rounded-lg shadow">
+            <img src="{% static 'home.png' %}" alt="Student driving red car" class="w-72 rounded-lg shadow">
             <!-- Replace above src with your actual image path -->
         </div>
         <!-- Right: Auth Content -->
@@ -20,10 +20,10 @@
             <p class="mt-5 text-gray-600">
                 Lorem ipsum dolor sit amet, consectetur adipisicing elit, con fuson etariats incididnt ut labore et dolore magna.
             </p>
-            <a href="/login/" class="inline-block mt-8 px-12 py-2 bg-blue-500 hover:bg-blue-600 text-white text-xl font-semibold rounded-full shadow transition">
+            <a href="{% url 'accounts:login' %}" class="inline-block mt-8 px-12 py-2 bg-blue-500 hover:bg-blue-600 text-white text-xl font-semibold rounded-full shadow transition">
                 LOG IN
             </a>
-            <a ref="/login/" class="inline-block mt-8 px-12 py-2 bg-blue-500 hover:bg-blue-600 text-white text-xl font-semibold rounded-full shadow transition">
+            <a href="{% url 'accounts:register' %}" class="inline-block mt-8 px-12 py-2 bg-blue-500 hover:bg-blue-600 text-white text-xl font-semibold rounded-full shadow transition">
                 REGISTER </a>
         </div>
     </div>
