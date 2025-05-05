@@ -1,10 +1,18 @@
-# from django.db import models
-# from django.contrib.auth.models import AbstractUser
+from django.db import models
+from django.contrib.auth.models import AbstractUser
 
-# # Create your models here.
-# class CustomUser(AbstractUser):
-#     is_secretary = models.BooleanField(default=False)
+class User(AbstractUser):
+    is_secretary = models.BooleanField(default=False)
     
-#     class Meta:
-#         verbose_name = "Custom User"
-#         verbose_name_plural = "Custom Users"
+    class Meta:
+        verbose_name = "User"
+        verbose_name_plural = "Users"
+
+class Package(models.Model):
+        staff = models.ForeignKey('User', on_delete=models.CASCADE, related_name='staff_packages')
+        student = models.ForeignKey('User', on_delete=models.CASCADE, related_name='student_packages')
+        price = models.DecimalField(max_digits=10, decimal_places=2)
+
+class Meta:
+    verbose_name = "Package"
+    verbose_name_plural = "Packages"
