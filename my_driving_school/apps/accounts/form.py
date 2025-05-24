@@ -1,6 +1,7 @@
 from django import forms
 from.models import User
 from django.contrib.auth.forms import UserCreationForm, UserChangeForm, AuthenticationForm
+from .models import Package
 
 class RegisterForm(UserCreationForm):
     email = forms.EmailField(required=True, widget=forms.EmailInput())
@@ -20,3 +21,8 @@ class LoginForm(AuthenticationForm):
 
         class Meta:
             fields = ('username', 'password')
+
+class PackageForm(forms.ModelForm):
+    class Meta:
+        model = Package
+        fields = ['staff', 'student', 'price']
