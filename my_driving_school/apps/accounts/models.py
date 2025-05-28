@@ -7,6 +7,7 @@ class User(AbstractUser):
     class Meta:
         verbose_name = "User"
         verbose_name_plural = "Users"
+        db_table = 'accounts_user'
 
 class Package(models.Model):
         staff = models.ForeignKey('User', on_delete=models.CASCADE, related_name='staff_packages')

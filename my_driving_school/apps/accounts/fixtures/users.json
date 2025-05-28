@@ -1,0 +1,111 @@
+[
+    {
+      "model": "accounts.user",
+      "pk": 1,
+      "fields": {
+        "password": "pbkdf2_sha256$390000$X5JzXJZzXJZzXJZzXJZzXJ$5JzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZz=", 
+        "last_login": "2023-01-01T12:00:00Z",
+        "is_superuser": true,
+        "username": "admin",
+        "first_name": "Admin",
+        "last_name": "User",
+        "email": "admin@example.com",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2023-01-01T10:00:00Z",
+        "groups": [],
+        "user_permissions": []
+      }
+    },
+    {
+      "model": "accounts.user",
+      "pk": 2,
+      "fields": {
+        "password": "pbkdf2_sha256$390000$X5JzXJZzXJZzXJZzXJZzXJ$5JzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZz=",
+        "last_login": "2023-01-02T12:00:00Z",
+        "is_superuser": false,
+        "username": "staffuser",
+        "first_name": "Staff",
+        "last_name": "Member",
+        "email": "staff@example.com",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2023-01-02T10:00:00Z",
+        "groups": [],
+        "user_permissions": []
+      }
+    },
+    {
+      "model": "accounts.user",
+      "pk": 3,
+      "fields": {
+        "password": "pbkdf2_sha256$390000$X5JzXJZzXJZzXJZzXJZzXJ$5JzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZz=",
+        "last_login": "2023-01-03T12:00:00Z",
+        "is_superuser": false,
+        "username": "secretary",
+        "first_name": "Secretary",
+        "last_name": "User",
+        "email": "secretary@example.com",
+        "is_staff": true,
+        "is_active": true,
+        "date_joined": "2023-01-03T10:00:00Z",
+        "groups": [],
+        "user_permissions": []
+      }
+    },
+    {
+      "model": "accounts.user",
+      "pk": 4,
+      "fields": {
+        "password": "pbkdf2_sha256$390000$X5JzXJZzXJZzXJZzXJZzXJ$5JzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZz=",
+        "last_login": "2023-01-04T12:00:00Z",
+        "is_superuser": false,
+        "username": "regularuser1",
+        "first_name": "Regular",
+        "last_name": "User1",
+        "email": "user1@example.com",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2023-01-04T10:00:00Z",
+        "groups": [],
+        "user_permissions": []
+      }
+    },
+    {
+      "model": "accounts.user",
+      "pk": 5,
+      "fields": {
+        "password": "pbkdf2_sha256$390000$X5JzXJZzXJZzXJZzXJZzXJ$5JzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZz=",
+        "last_login": "2023-01-05T12:00:00Z",
+        "is_superuser": false,
+        "username": "regularuser2",
+        "first_name": "Regular",
+        "last_name": "User2",
+        "email": "user2@example.com",
+        "is_staff": false,
+        "is_active": true,
+        "date_joined": "2023-01-05T10:00:00Z",
+        "groups": [],
+        "user_permissions": []
+      }
+    },
+    {
+      "model": "accounts.user",
+      "pk": 6,
+      "fields": {
+        "password": "pbkdf2_sha256$390000$X5JzXJZzXJZzXJZzXJZzXJ$5JzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZzXJZz=",
+        "last_login": null,
+        "is_superuser": false,
+        "username": "inactiveuser",
+        "first_name": "Inactive",
+        "last_name": "User",
+        "email": "inactive@example.com",
+        "is_staff": false,
+        "is_active": false,
+        "date_joined": "2023-01-06T10:00:00Z",
+        "groups": [],
+        "user_permissions": []
+      }
+    }
+  ]
+  
