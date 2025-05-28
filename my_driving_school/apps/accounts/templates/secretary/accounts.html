@@ -1,40 +1,55 @@
-<div class="flex flex-col space-y-8 px-4 justify-center my-8 mt-4 mb-8 h-full pb-8 overflow-hidden">
+<div class="flex flex-col h-screen p-4">
     {% load static %}
-    <div class="flex space-x-4 flex-grow border-2 border-pink-600 rounded-lg h-64 overflow-y-auto p-3">
-        <ul id="students-list" class="flex flex-col w-full">
-        </ul>
-    </div>
+    <!-- Conteneur principal responsive -->
+    <div class="flex flex-col md:flex-row gap-4 h-full">
+        <!-- Liste des étudiants -->
+        <div class="flex flex-col flex-1 border-2 border-pink-600 rounded-lg p-3 overflow-hidden">
+            <h2 class="text-lg font-bold text-pink-700 mb-2">Étudiants</h2>
+            <div class="flex-1 overflow-y-auto">
+                <ul id="students-list" class="flex flex-col w-full space-y-2">
+                    <!-- Contenu généré par JavaScript -->
+                </ul>
+            </div>
+        </div>
 
-    <div class="flex space-x-4 flex-grow border-2 border-pink-600 rounded-lg h-64 overflow-y-auto p-3">
-        <ul id="staff-list" class="flex flex-col w-full">
-        </ul>
+        <!-- Liste du personnel -->
+        <div class="flex flex-col flex-1 border-2 border-pink-600 rounded-lg p-3 overflow-hidden">
+            <h2 class="text-lg font-bold text-pink-700 mb-2">Personnel</h2>
+            <div class="flex-1 overflow-y-auto">
+                <ul id="staff-list" class="flex flex-col w-full space-y-2">
+                    <!-- Contenu généré par JavaScript -->
+                </ul>
+            </div>
+        </div>
     </div>
 </div>
 
 <script>
     document.addEventListener("DOMContentLoaded", () => {
+        // Données des étudiants
         const students = [
             { id: 1, name: "Alice" },
             { id: 2, name: "Bob" },
             { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" },
+            { id: 4, name: "David" },
+            { id: 5, name: "Eve" },
+            { id: 6, name: "Frank" },
+            { id: 7, name: "Grace" },
+            { id: 8, name: "Henry" },
+            { id: 9, name: "Ivy" }
         ];
 
-        const listElement = document.getElementById("students-list");
+        // Génération de la liste des étudiants
+        const studentsList = document.getElementById("students-list");
         students.forEach(student => {
             const listItem = document.createElement("li");
             listItem.classList.add(
                 "text-gray-800",
                 "p-3",
                 "w-full",
-                "justify-center",
-                "flex-1",
-                "flex-grow",
+                "flex",
+                "items-center",
+                "justify-between",
                 "border-b",
                 "border-gray-200",
                 "hover:bg-orange-300",
@@ -44,8 +59,25 @@
                 "shadow-sm",
                 "rounded-md"
             );
-            listItem.textContent = student.name;
 
+            // Contenu principal
+            const contentDiv = document.createElement("div");
+            contentDiv.classList.add("flex", "items-center", "flex-grow");
+
+            // Icône
+            const studentIcon = document.createElement("img");
+            studentIcon.alt = "Student Icon";
+            studentIcon.src = "{% static '/roue.png' %}";
+            studentIcon.classList.add("w-6", "h-6", "mr-2");
+
+            // Texte
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = student.name;
+
+            contentDiv.appendChild(studentIcon);
+            contentDiv.appendChild(nameSpan);
+
+            // Bouton Modifier
             const modifyButton = document.createElement("button");
             modifyButton.textContent = "Modifier";
             modifyButton.classList.add(
@@ -55,46 +87,39 @@
                 "py-1",
                 "rounded-md",
                 "hover:bg-blue-400",
-                "absolute",
-                "right-0",
-                "text-xs"
+                "text-xs",
+                "ml-2"
             );
-            listItem.classList.add("relative");
 
+            listItem.appendChild(contentDiv);
             listItem.appendChild(modifyButton);
-            listElement.appendChild(listItem);
-
-            const studentIcon = document.createElement("img");
-            studentIcon.alt = "Student Icon";
-            studentIcon.src = "{% static '/roue.png' %}";
-            studentIcon.classList.add("w-6", "h-6", "inline-block", "mr-2");
-            listItem.prepend(studentIcon);
+            studentsList.appendChild(listItem);
         });
-    });
 
-    document.addEventListener("DOMContentLoaded", () => {
+        // Données du personnel
         const staff = [
             { id: 1, name: "Alice" },
             { id: 2, name: "Bob" },
             { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" },
-            { id: 3, name: "Charlie" }
+            { id: 4, name: "David" },
+            { id: 5, name: "Eve" },
+            { id: 6, name: "Frank" },
+            { id: 7, name: "Grace" },
+            { id: 8, name: "Henry" },
+            { id: 9, name: "Ivy" }
         ];
 
-        const listElement = document.getElementById("staff-list");
-        staff.forEach(staff => {
+        // Génération de la liste du personnel
+        const staffList = document.getElementById("staff-list");
+        staff.forEach(member => {
             const listItem = document.createElement("li");
             listItem.classList.add(
                 "text-gray-800",
                 "p-3",
                 "w-full",
-                "justify-center",
-                "flex-1",
-                "flex-grow",
+                "flex",
+                "items-center",
+                "justify-between",
                 "border-b",
                 "border-gray-200",
                 "hover:bg-orange-300",
@@ -104,15 +129,41 @@
                 "shadow-sm",
                 "rounded-md"
             );
-            listItem.textContent = staff.name;
-            listElement.appendChild(listItem);
 
+            // Contenu principal
+            const contentDiv = document.createElement("div");
+            contentDiv.classList.add("flex", "items-center", "flex-grow");
+
+            // Icône
             const staffIcon = document.createElement("img");
             staffIcon.alt = "Staff Icon";
             staffIcon.src = "{% static '/staff.png' %}";
-            staffIcon.classList.add("w-6", "h-6", "inline-block", "mr-2");
+            staffIcon.classList.add("w-6", "h-6", "mr-2");
 
-            listItem.prepend(staffIcon);
+            // Texte
+            const nameSpan = document.createElement("span");
+            nameSpan.textContent = member.name;
+
+            contentDiv.appendChild(staffIcon);
+            contentDiv.appendChild(nameSpan);
+
+            // Bouton Modifier
+            const modifyButton = document.createElement("button");
+            modifyButton.textContent = "Modifier";
+            modifyButton.classList.add(
+                "bg-blue-300",
+                "text-white",
+                "px-2",
+                "py-1",
+                "rounded-md",
+                "hover:bg-blue-400",
+                "text-xs",
+                "ml-2"
+            );
+
+            listItem.appendChild(contentDiv);
+            listItem.appendChild(modifyButton);
+            staffList.appendChild(listItem);
         });
     });
 </script>
